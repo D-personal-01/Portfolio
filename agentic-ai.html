@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Interactive Agentic AI architecture diagrams by Daksh Joshi: execution loops, RAG pipelines, orchestration topologies, memory horizons, and local-first stacks."
+    />
+    <title>Agentic AI Lab | Daksh Joshi</title>
+    <script>
+      (function () {
+        try {
+          var raw = window.sessionStorage.getItem('portfolio_transition_to_agentic');
+          if (!raw) return;
+          var info = JSON.parse(raw);
+          if (info && Date.now() - Number(info.ts || 0) < 8000) {
+            document.documentElement.classList.add('entering-from-skills');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="agentic-ai.css" />
+  </head>
+  <body>
+    <div id="entry-curtain" class="entry-curtain" aria-hidden="true"></div>
+
+    <a class="skip-link" href="#main-content">Skip to diagrams</a>
+
+    <header class="lab-header">
+      <div class="wrap lab-header-inner">
+        <div class="lab-brand-group">
+          <a class="brand" href="index.html" aria-label="Daksh Joshi home">DJ<span>.</span></a>
+        </div>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="lab-nav"
+        >
+          Menu
+        </button>
+
+        <nav id="lab-nav" aria-label="Diagram sections">
+          <a href="#overview">Overview</a>
+          <a href="#loop">Loop</a>
+          <a href="#rag">RAG</a>
+          <a href="#topologies">Topologies</a>
+          <a href="#memory">Memory</a>
+          <a href="#stack">Stack</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="lab-hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">AGENTIC AI · ARCHITECTURE NOTES</p>
+          <h1>Agentic<br /><em>Systems.</em></h1>
+          <p class="hero-intro">
+            An interactive architecture reference mapping how language models move from single-shot
+            replies to grounded, tool-using workflows. Built around the RAG, API, database, and
+            local-first concepts in my skills inventory.
+          </p>
+          <div class="hero-index" aria-label="Jump to diagram">
+            <a href="#overview"><span>00</span> Signal overview</a>
+            <a href="#loop"><span>01</span> Execution loop</a>
+            <a href="#rag"><span>02</span> RAG pipeline</a>
+            <a href="#topologies"><span>03</span> Orchestration</a>
+            <a href="#memory"><span>04</span> Memory horizons</a>
+            <a href="#stack"><span>05</span> Local-first stack</a>
+          </div>
+        </div>
+
+        <div class="hero-atom-wrap">
+          <div
+            class="atom-hero"
+            id="atom-hero"
+            role="img"
+            aria-label="Abstract atom with orbiting rings representing reasoning, memory, tools, and action"
+          >
+            <canvas aria-hidden="true"></canvas>
+            <div class="portal-display" aria-hidden="true">
+              <div class="portal-ring ring-outer"></div>
+              <div class="portal-ring ring-mid"></div>
+              <div class="portal-ring ring-inner"></div>
+              <div class="portal-ring ring-core"></div>
+
+              <div class="portal-center">
+                <div class="portal-core">
+                  <i></i><i></i><i></i><b></b>
+                </div>
+              </div>
+            </div>
+
+            <div class="portal-label label-a" aria-hidden="true"><span></span> REASONING</div>
+            <div class="portal-label label-b" aria-hidden="true"><span></span> MEMORY</div>
+            <div class="portal-label label-c" aria-hidden="true"><span></span> TOOLS</div>
+            <div class="portal-label label-d" aria-hidden="true"><span></span> ACTION</div>
+          </div>
+          <div class="atom-hero-bar">
+            <span class="mono-label">CONCEPTUAL MODEL · FOUR PILLARS</span>
+            <button
+              type="button"
+              class="mini-btn"
+              id="atom-motion-toggle"
+              aria-pressed="true"
+            >
+              Pause motion
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOVED LOWER: SIGNAL OVERVIEW MAP -->
+      <section class="overview-band" id="overview" aria-labelledby="overview-heading">
+        <div class="wrap overview-layout">
+          <div class="overview-copy">
+            <p class="section-index">00 / SIGNAL OVERVIEW</p>
+            <h2 id="overview-heading">Why agents loop before answering</h2>
+            <p class="overview-desc">
+              Unlike a plain prompt-response call, an agent breaks a goal into steps, runs tools or
+              retrieves documents, checks the returned evidence, and retries when something is
+              missing or invalid.
+            </p>
+            <button
+              type="button"
+              class="mini-btn"
+              id="hero-motion-toggle"
+              aria-pressed="true"
+            >
+              Pause flow
+            </button>
+          </div>
+
+          <figure class="overview-diagram-frame" aria-label="Core agent signal flow">
+            <svg
+              id="hero-signal-svg"
+              class="diagram-svg"
+              viewBox="0 0 420 290"
+              role="img"
+              aria-label="Flow from User Input to Plan, Tool Call, Observe, and Verified Output with a feedback edge back to Plan"
+            ></svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- DIAGRAM 01: EXECUTION LOOP -->
+      <section class="lab-section wrap" id="loop" aria-labelledby="loop-heading">
+        <div class="section-head">
+          <div>
+            <p class="section-index">01 / CYCLE DIAGRAM</p>
+            <h2 id="loop-heading">The Agentic Execution Loop</h2>
+          </div>
+          <p class="section-desc">
+            Select any node on the ring or step through an illustrative trace: summarizing a local
+            PDF report and drafting follow-up SQL queries.
+          </p>
+        </div>
+
+        <div class="loop-controls" role="group" aria-label="Execution loop controls">
+          <button type="button" class="ctrl-btn ctrl-primary" id="loop-step-btn">Step trace</button>
+          <button type="button" class="ctrl-btn" id="loop-play-btn" aria-pressed="false">
+            Auto-play
+          </button>
+          <button type="button" class="ctrl-btn" id="loop-retry-btn" aria-pressed="false">
+            Simulate retry branch
+          </button>
+          <button type="button" class="ctrl-btn" id="loop-reset-btn">Reset</button>
+        </div>
+
+        <div class="loop-layout">
+          <div class="canvas-frame loop-canvas-frame">
+            <svg
+              id="loop-svg"
+              class="diagram-svg"
+              viewBox="0 0 560 460"
+              role="group"
+              aria-label="Six-stage agent execution cycle with interactive nodes"
+            ></svg>
+          </div>
+
+          <aside class="inspector-panel" id="loop-inspector" aria-live="polite">
+            <p class="mono-label">ILLUSTRATIVE WALKTHROUGH · STAGE DETAILS</p>
+            <div class="inspector-step-badge" id="loop-stage-code">01 / PERCEIVE</div>
+            <h3 id="loop-stage-title">Perceive input and goal</h3>
+            <p id="loop-stage-summary"></p>
+
+            <dl class="inspector-meta">
+              <div>
+                <dt>Input</dt>
+                <dd id="loop-stage-input"></dd>
+              </div>
+              <div>
+                <dt>Operation</dt>
+                <dd id="loop-stage-op"></dd>
+              </div>
+              <div>
+                <dt>Output</dt>
+                <dd id="loop-stage-out"></dd>
+              </div>
+              <div>
+                <dt>Failure mode</dt>
+                <dd id="loop-stage-risk"></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <!-- DIAGRAM 02: RAG PIPELINE -->
+      <section class="lab-section lab-section-tinted" id="rag" aria-labelledby="rag-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-index">02 / DUAL-LANE PIPELINE</p>
+              <h2 id="rag-heading">Retrieval-Augmented Generation (RAG)</h2>
+            </div>
+            <p class="section-desc">
+              Documents are indexed offline into persistent vectors, then queried online at runtime
+              so responses stay anchored to real source passages.
+            </p>
+          </div>
+
+          <div class="mode-bar" role="group" aria-label="RAG pipeline flow filter">
+            <button type="button" class="mode-tab is-active" data-rag-mode="all" aria-pressed="true">
+              Full pipeline
+            </button>
+            <button type="button" class="mode-tab" data-rag-mode="ingest" aria-pressed="false">
+              Offline ingestion
+            </button>
+            <button type="button" class="mode-tab" data-rag-mode="query" aria-pressed="false">
+              Online query
+            </button>
+          </div>
+
+          <div class="canvas-frame wide-canvas-frame">
+            <div class="canvas-scroll">
+              <svg
+                id="rag-svg"
+                class="diagram-svg rag-svg"
+                viewBox="0 0 1040 370"
+                role="group"
+                aria-label="Two-lane RAG pipeline showing offline ingestion connected to online retrieval via ChromaDB"
+              ></svg>
+            </div>
+          </div>
+
+          <div class="rag-detail-bar" id="rag-detail" aria-live="polite">
+            <div>
+              <p class="mono-label" id="rag-detail-lane">SELECTED COMPONENT</p>
+              <h3 id="rag-detail-title">ChromaDB Vector Store</h3>
+            </div>
+            <p id="rag-detail-desc"></p>
+            <div class="detail-tags" id="rag-detail-tags"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAGRAM 03: ORCHESTRATION TOPOLOGIES -->
+      <section class="lab-section wrap" id="topologies" aria-labelledby="topo-heading">
+        <div class="section-head">
+          <div>
+            <p class="section-index">03 / TOPOLOGY COMPARISON</p>
+            <h2 id="topo-heading">Single vs. Multi-Agent Orchestration</h2>
+          </div>
+          <p class="section-desc">
+            Start with the simplest graph that solves the task. Extra agents add coordination cost
+            alongside specialization.
+          </p>
+        </div>
+
+        <div class="topo-switcher" role="tablist" aria-label="Agent orchestration topologies">
+          <button
+            type="button"
+            role="tab"
+            id="tab-react"
+            class="topo-tab is-active"
+            aria-selected="true"
+            aria-controls="topo-panel"
+            data-topo="react"
+          >
+            Single ReAct Agent
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-router"
+            class="topo-tab"
+            aria-selected="false"
+            aria-controls="topo-panel"
+            data-topo="router"
+          >
+            Router / Supervisor
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-evaluator"
+            class="topo-tab"
+            aria-selected="false"
+            aria-controls="topo-panel"
+            data-topo="evaluator"
+          >
+            Evaluator-Optimizer
+          </button>
+        </div>
+
+        <div
+          id="topo-panel"
+          class="topo-panel"
+          role="tabpanel"
+          aria-labelledby="tab-react"
+        >
+          <div class="canvas-frame topo-canvas-frame">
+            <svg
+              id="topo-svg"
+              class="diagram-svg"
+              viewBox="0 0 760 360"
+              role="img"
+              aria-label="Interactive orchestration topology diagram"
+            ></svg>
+          </div>
+
+          <div class="topo-notes">
+            <h3 id="topo-title"></h3>
+            <p class="topo-lead" id="topo-summary"></p>
+            <div class="topo-facts">
+              <div>
+                <p class="mono-label">BEST FOR</p>
+                <p id="topo-best"></p>
+              </div>
+              <div>
+                <p class="mono-label">MAIN TRADE-OFF</p>
+                <p id="topo-tradeoff"></p>
+              </div>
+              <div>
+                <p class="mono-label">WHEN TO AVOID</p>
+                <p id="topo-avoid"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAGRAM 04: MEMORY HORIZONS -->
+      <section class="lab-section lab-section-tinted" id="memory" aria-labelledby="memory-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-index">04 / LAYERED ARCHITECTURE</p>
+              <h2 id="memory-heading">Memory Horizons &amp; Context Budget</h2>
+            </div>
+            <p class="section-desc">
+              Context windows are finite. Reliable systems separate what stays in active prompt
+              memory from what persists in vector or relational storage.
+            </p>
+          </div>
+
+          <div class="mode-bar" role="group" aria-label="Memory operation filter">
+            <button type="button" class="mode-tab is-active" data-mem-op="all" aria-pressed="true">
+              All operations
+            </button>
+            <button type="button" class="mode-tab" data-mem-op="read" aria-pressed="false">
+              Read into prompt
+            </button>
+            <button type="button" class="mode-tab" data-mem-op="write" aria-pressed="false">
+              Write back
+            </button>
+            <button type="button" class="mode-tab" data-mem-op="prune" aria-pressed="false">
+              Summarize / prune
+            </button>
+          </div>
+
+          <div class="memory-layout">
+            <div class="canvas-frame">
+              <div class="canvas-scroll">
+                <svg
+                  id="memory-svg"
+                  class="diagram-svg memory-svg"
+                  viewBox="0 0 780 360"
+                  role="img"
+                  aria-label="Four memory layers connected by read, write, and pruning flows"
+                ></svg>
+              </div>
+            </div>
+
+            <div class="budget-panel">
+              <p class="mono-label">ILLUSTRATIVE CONTEXT ALLOCATION</p>
+              <h3>How a prompt budget shifts by task</h3>
+              <p class="budget-note">
+                Conceptual share of the active context window (not a fixed benchmark or model limit).
+              </p>
+
+              <div class="scenario-buttons" role="group" aria-label="Context budget scenarios">
+                <button
+                  type="button"
+                  class="scenario-btn is-active"
+                  data-scenario="qa"
+                  aria-pressed="true"
+                >
+                  Quick Q&amp;A
+                </button>
+                <button
+                  type="button"
+                  class="scenario-btn"
+                  data-scenario="rag"
+                  aria-pressed="false"
+                >
+                  Document RAG
+                </button>
+                <button
+                  type="button"
+                  class="scenario-btn"
+                  data-scenario="tools"
+                  aria-pressed="false"
+                >
+                  Tool loop
+                </button>
+              </div>
+
+              <div class="budget-bar" id="budget-bar" aria-label="Context budget segments"></div>
+              <ul class="budget-legend" id="budget-legend"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAGRAM 05: LOCAL-FIRST PRIVACY STACK -->
+      <section class="lab-section wrap" id="stack" aria-labelledby="stack-heading">
+        <div class="section-head">
+          <div>
+            <p class="section-index">05 / DEPLOYMENT CROSS-SECTION</p>
+            <h2 id="stack-heading">Local-First Privacy-Aware Stack</h2>
+          </div>
+          <p class="section-desc">
+            Toggle the deployment boundary to compare keeping inference completely on-device with
+            routing selected prompts through external inference APIs.
+          </p>
+        </div>
+
+        <div class="mode-bar" role="group" aria-label="Inference boundary mode">
+          <button
+            type="button"
+            class="mode-tab is-active"
+            data-stack-mode="local"
+            aria-pressed="true"
+          >
+            Local-first only
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            data-stack-mode="hybrid"
+            aria-pressed="false"
+          >
+            Hybrid API routing
+          </button>
+        </div>
+
+        <div class="canvas-frame wide-canvas-frame">
+          <div class="canvas-scroll">
+            <svg
+              id="stack-svg"
+              class="diagram-svg stack-svg"
+              viewBox="0 0 980 410"
+              role="img"
+              aria-label="Four-layer local-first stack diagram showing where the privacy boundary sits in local versus hybrid mode"
+            ></svg>
+          </div>
+        </div>
+
+        <div class="stack-summary" id="stack-summary" aria-live="polite">
+          <div>
+            <p class="mono-label">ACTIVE BOUNDARY</p>
+            <h3 id="stack-summary-title">On-device inference via Ollama and Qwen</h3>
+          </div>
+          <p id="stack-summary-desc"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lab-footer wrap">
+      <span>© <span id="year">2026</span> Daksh Joshi</span>
+      <div class="footer-links">
+        <a href="mailto:joshidaksh085@gmail.com">Email</a>
+        <a
+          href="https://www.linkedin.com/in/daksh-joshi-44282137b/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >LinkedIn</a
+        >
+      </div>
+      <span>Agentic AI Lab</span>
+    </footer>
+
+    <script defer src="js/agentic-ai.js"></script>
+  </body>
+</html>
